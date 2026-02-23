@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
+  --background: #FFFCF8;
   --foreground: #171717;
+  --accent: #b8a58c;
 }
 
 body {
@@ -24,4 +25,143 @@ body {
 .font-sans,
 .sans {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ─── Landing page styles ─── */
+
+.landing-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+/* Large sideways name running along the left edge */
+.sideways-name {
+  position: fixed;
+  left: -1.5rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center center;
+  font-family: ui-serif, var(--font-pt-serif), var(--font-noto-serif), Georgia, serif;
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.landing-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.landing-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #1a1a1a;
+}
+
+.landing-role {
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.landing-tagline {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #555;
+  max-width: 400px;
+}
+
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.landing-link {
+  position: relative;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, color 0.2s ease;
+}
+
+.landing-link-icon {
+  width: 1rem;
+  height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.landing-link:hover {
+  color: #1a1a1a;
+  border-bottom-color: var(--accent);
+}
+
+.landing-link:hover .landing-link-icon {
+  transform: scale(1.2);
+}
+
+/* Thin vertical accent line */
+.landing-accent {
+  position: fixed;
+  right: 3rem;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--accent),
+    transparent
+  );
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* Hide sideways name and accent on small screens */
+@media (max-width: 768px) {
+  .sideways-name {
+    display: none;
+  }
+  .landing-accent {
+    display: none;
+  }
 }

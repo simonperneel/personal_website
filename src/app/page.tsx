@@ -17,7 +17,7 @@ export default function Home() {
 
         <p className="landing-tagline font-serif">
           Researcher, runner, and compulsive data collector. <br />
-          Pick a link, any link.
+          Find more about me via the links below!
         </p>
 
         <div className="landing-links font-sans">
